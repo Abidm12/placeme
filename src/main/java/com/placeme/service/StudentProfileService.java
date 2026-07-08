@@ -4,6 +4,7 @@ import com.placeme.dto.StudentProfileRequest;
 import com.placeme.dto.StudentProfileResponse;
 import com.placeme.entity.StudentProfile;
 import com.placeme.entity.User;
+import com.placeme.exception.ResourceNotFoundException;
 import com.placeme.repository.StudentProfileRepository;
 import com.placeme.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
@@ -45,8 +46,7 @@ public class StudentProfileService {
                 .orElseThrow(() -> new RuntimeException("User not found"));
 
         StudentProfile profile = studentProfileRepository.findByUser(user)
-                .orElseThrow(() -> new RuntimeException("Profile not found"));
-
+                .orElseThrow(() -> new ResourceNotFoundException("Student profile not found"));
         return StudentProfileResponse.builder()
                 .branch(profile.getBranch())
                 .cgpa(profile.getCgpa())
